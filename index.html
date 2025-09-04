@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Letters</title>
+  <link rel="icon" type="image/png" href="Heart.png">
+
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffe6eb, #ffd1f3);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 10px;
+      font-size: 2.8em;
+      color: #d6336c;
+      text-shadow: 2px 2px #fff;
+    }
+
+    .top-image {
+      margin-top: 20px;
+      max-width: 200px;
+      height: auto;
+    }
+
+    .envelopes {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 50px 0;
+    }
+
+    .envelope {
+      width: 120px;
+      height: 90px;
+      background: #fff3cd;
+      border: 2px solid #f5c6cb;
+      border-radius: 8px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+
+    .envelope:before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      border-left: 60px solid transparent;
+      border-right: 60px solid transparent;
+      border-bottom: 45px solid #f5c6cb;
+    }
+
+    .envelope:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(214, 51, 108, 0.4);
+    }
+
+    .envelope:active {
+      transform: scale(0.95);
+    }
+
+    .letter {
+      position: absolute;
+      bottom: -120%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      padding: 10px;
+      box-sizing: border-box;
+      border-radius: 6px;
+      font-size: 0.9em;
+      color: #333;
+      transition: bottom 0.6s ease;
+    }
+
+    .envelope.open .letter {
+      bottom: 0;
+    }
+
+    .essay {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(214, 51, 108, 0.2);
+      font-size: 1.1em;
+      line-height: 1.6;
+      text-align: justify;
+    }
+
+    /* Proposal Section */
+    .proposal, .final-message {
+      margin: 60px auto 30px auto;
+      padding: 20px;
+      text-align: center;
+      background: rgba(255, 240, 245, 0.9);
+      border-radius: 20px;
+      border: 2px solid #ffb6c1;
+      box-shadow: 0 0 15px rgba(255, 105, 180, 0.3);
+      max-width: 500px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .proposal h2, .final-message h2 {
+      color: #d6336c;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    .proposal button {
+      background: #ff85a2;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+      position: relative;
+      z-index: 5;
+    }
+
+    .proposal button:hover {
+      background: #ff5c8d;
+      transform: scale(1.1);
+    }
+
+    #yesBtn {
+      transition: transform 0.5s ease;
+      z-index: 10;
+    }
+
+    #noBtn {
+      position: relative;
+    }
+
+    .final-message {
+      display: none;
+    }
+
+    .final-message h2 {
+      font-size: 1.5em;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -20px;
+      opacity: 0.9;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* Floating hearts/kisses */
+    .float {
+      position: fixed;
+      bottom: -50px;
+      animation: floatUp 7s linear forwards;
+      opacity: 0.9;
+      z-index: 5;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0) scale(0.5); opacity: 1; }
+      to { transform: translateY(-110vh) scale(1.3); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <img src="Flowers.png" alt="Romantic Icon" class="top-image">
+
+  <h1>Click them ❤︎</h1>
+
+  <div class="envelopes">
+    <div class="envelope" onclick="handleClick(this)">
+      <div class="letter">I like you very much!</div>
+    </div>
+    <div class="envelope" onclick="handleClick(this)">
+      <div class="letter">You're very cute ;></div>
+    </div>
+    <div class="envelope" onclick="handleClick(this)">
+      <div class="letter">Will you be my daisy?</div>
+    </div>
+  </div>
+
+  <div class="essay">
+    <h2>A little something for you</h2>
+    <p>
+      Ever since the first day of school I already liked you, though it took some time for me to actually catch feelings for you and I had to confirm it too. 
+      I like how you persevere and push through tough times and I admire that about you! 
+      You're also calm and collected and nonchalant and I like that about you. 
+      You're that one wild flower that I've always looked for!
+    </p>
+  </div>
+
+  <div class="proposal" id="proposalBox">
+    <h2>🌼 Will you be my wild flower? 🌼</h2>
+    <div class="buttons">
+      <button id="yesBtn">Yes 💕</button>
+      <button id="noBtn">No 😅</button>
+    </div>
+  </div>
+
+  <div class="final-message" id="finalBox">
+    <h2>HOORAAAYYY!!!</h2>
+    <p>I promise that i'll cherish you forever and ever!</p>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="Wild flower.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="clickSound">
+    <source src="popup.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="yesSound">
+    <source src="Yay.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const bgMusic = document.getElementById("bgMusic");
+    const clickSound = document.getElementById("clickSound");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const yesSound = document.getElementById("yesSound");
+    const proposalBox = document.getElementById("proposalBox");
+    const finalBox = document.getElementById("finalBox");
+
+    function handleClick(envelope) {
+      clickSound.currentTime = 0;
+      clickSound.play();
+      if (bgMusic.paused) bgMusic.play();
+      envelope.classList.toggle("open");
+    }
+
+    let noClickCount = 0;
+    noBtn.addEventListener("click", () => {
+      noClickCount++;
+      const corners = [
+        { top: "10px", left: "10px", right: "", bottom: "" },
+        { top: "10px", right: "10px", left: "", bottom: "" },
+        { bottom: "10px", right: "10px", top: "", left: "" },
+        { bottom: "10px", left: "10px", top: "", right: "" }
+      ];
+      const pos = corners[(noClickCount - 1) % corners.length];
+      noBtn.style.position = "absolute";
+      Object.assign(noBtn.style, pos);
+      yesBtn.style.transform = `scale(${1 + noClickCount * 0.3})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      yesSound.play();
+      proposalBox.style.display = "none";
+      finalBox.style.display = "block";
+
+      // Start confetti
+      const confettiInterval = setInterval(() => {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 60%)`;
+        const size = Math.random() * 10 + 6; 
+        confetti.style.width = size + "px";
+        confetti.style.height = (size * 1.5) + "px";
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 6000);
+      }, 200);
+
+      setTimeout(() => clearInterval(confettiInterval), 10000);
+    });
+
+    /* Floating hearts/kisses */
+    const symbols = ["❤️", "🌸", "💋"];
+    function createFloat() {
+      const float = document.createElement("div");
+      float.classList.add("float");
+      float.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+      float.style.left = Math.random() * 100 + "vw";
+      float.style.fontSize = Math.random() * 25 + 20 + "px";
+      float.style.animationDuration = (Math.random() * 4 + 5) + "s";
+      document.body.appendChild(float);
+      setTimeout(() => float.remove(), 8000);
+    }
+    setInterval(createFloat, 800);
+  </script>
+</body>
+</html>
